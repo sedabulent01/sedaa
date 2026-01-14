@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Seda 💜</title>
+  <style>
+    body {
+      font-family: "Segoe UI", sans-serif;
+      background: linear-gradient(135deg, #ffdde1, #ee9ca7);
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      text-align: center;
+    }
+
+    h1 {
+      font-size: 1.8rem;
+      color: #333;
+      margin-bottom: 40px;
+      padding: 0 10px;
+    }
+
+    .buttons {
+      display: flex;
+      gap: 20px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    button {
+      padding: 12px 28px;
+      font-size: 1rem;
+      border: none;
+      border-radius: 25px;
+      cursor: pointer;
+      transition: 0.3s ease;
+    }
+
+    #yesBtn {
+      background-color: #6a1b9a;
+      color: white;
+    }
+
+    #yesBtn:hover {
+      background-color: #8e24aa;
+      transform: scale(1.05);
+    }
+
+    #noBtn {
+      background-color: #e91e63;
+      color: white;
+      position: relative;
+    }
+
+    #message {
+      margin-top: 30px;
+      font-size: 1.2rem;
+      color: #222;
+      font-weight: bold;
+      display: none;
+      padding: 0 15px;
+    }
+
+    /* Responsive uyum */
+    @media (max-width: 600px) {
+      h1 {
+        font-size: 1.4rem;
+      }
+      button {
+        font-size: 0.9rem;
+        padding: 10px 20px;
+      }
+      #message {
+        font-size: 1rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <h1>Seda beni affedebilir misin? 💜</h1>
+
+  <div class="buttons">
+    <button id="yesBtn">Evet</button>
+    <button id="noBtn">Hayır</button>
+  </div>
+
+  <div id="message">
+    Hatalarım oluyor farkındayım saçma da davranabiliyorum ama lütfen biraz zaman tanı her şey düzelecek Seni seviyorum 💜
+  </div>
+
+  <script>
+    const noBtn = document.getElementById("noBtn");
+    const yesBtn = document.getElementById("yesBtn");
+    const message = document.getElementById("message");
+
+    // Hayır butonu mouse üstüne geldiğinde kaçsın
+    noBtn.addEventListener("mouseover", () => {
+      const x = Math.floor(Math.random() * (window.innerWidth - noBtn.offsetWidth - 40));
+      const y = Math.floor(Math.random() * (window.innerHeight - noBtn.offsetHeight - 40));
+      noBtn.style.position = "absolute";
+      noBtn.style.left = `${x}px`;
+      noBtn.style.top = `${y}px`;
+    });
+
+    // Evet butonuna tıklanınca mesaj gösterilsin
+    yesBtn.addEventListener("click", () => {
+      message.style.display = "block";
+    });
+  </script>
+</body>
+
+</html>
